@@ -3,7 +3,9 @@
 
 This repository contains an example Add-On for DocumentCloud.  It is designed
 to be copied and modified to allow one to easily write Add-Ons to bring custom
-functionality to DocumentCloud.
+functionality to DocumentCloud.  Please use the green "Use this Template"
+button to create a new repository instead of forking.  This will be easier as
+the new Add-On will diverge significantly from this code base.
 
 ## Files
 
