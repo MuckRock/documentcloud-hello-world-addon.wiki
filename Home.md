@@ -220,10 +220,11 @@ references a reusable workflow from the
 python, installs dependencies and runs the `main.py` to start the Add-On. It
 accepts two inputs:
 * `timeout` - Number of minutes to time out.  The default is `5`.  You may
-  increase this if your add-on will run for longer than that.
+  increase this if your add-on will run for longer than that. Please note that the 
+  longest timeout Github Actions supports is 360 minutes (six hours). 
 * `python-version` - The version of python you would like to use.  Defaults to `3.10`.
 
-To set an input:
+To set an input such as timeout:
 ```yaml
 jobs:
   Run-Add-On:
