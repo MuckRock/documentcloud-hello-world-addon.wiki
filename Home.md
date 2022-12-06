@@ -22,10 +22,9 @@ populates a number of member variables.
 
 * `client` - A DocumentCloud client.  This is a python library
   (https://github.com/MuckRock/python-documentcloud) allowing easy access to
-  the DocumentCloud API.  It will be configured with the access token passed
-  in, which gives you access to the API as the user who activated the Add-On
-  for 5 minutes. (NOTE: we may need a way to pass in a refresh token if Add-Ons
-  need to run for more than 5 minutes)
+  the DocumentCloud API.  It will be configured with the access token and
+  refresh token passed in, which gives you access to the API as the user who
+  activated the Add-On.
 
 * `id` - a UUID to identify this run.  This is used to update progress, status
   and upload files for this particular run of the Add-On.  This will be `None`
