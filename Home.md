@@ -185,6 +185,23 @@ properties:
 required:
   - name
   - age
+
+# Event options lets you configure add-ons to be run automatically on certain events
+# These can be at regularly scheduled intervals, or on every document upload
+eventOptions:
+  # The name defines which one of your properties is shown for scheduled events
+  # It should be a field which can identify the scheduled run
+  name: url
+  # events is a list of which event options the user may select from when scheduling
+  # Add-On runs
+  events:
+    # once an hour, day or week
+    - hourly
+    - daily
+    - weekly
+    # or run the Add-On for every new file uploaded
+    - upload
+
 ```
 
 At the top level you have the following properties:
@@ -201,6 +218,11 @@ At the top level you have the following properties:
     * `title` - The label shown on the form for this field
     * `type` - This may be `string`, `number` or `boolean`
 * `required` - a list of the required properties
+* `eventOptions` - options for allowing the Add-On to run on scheduled events.
+  This is optional and if left out, the Add-On will not be able to be scheduled.
+  This option is useful for Add-Ons such as scrapers that you would like to run
+  automatically on a schedule.  There are options for running once an hour, day,
+  or week, as well as on every document upload.
 
 ### requirements.txt
 
