@@ -99,6 +99,23 @@ If you need to add more files, remember to instantiate the main Add-On class
 from a file called `main.py` - that is what the GitHub action will call with
 the Add-On parameters upon being dispatched.
 
+If your Add-On will do the same task on a large sets of documents and you want to 
+handle this more efficiently without bumping up the hard timeout, you can inherit from 
+`SoftTimeOutAddOn` like so:
+```class HelloWorldAddOn(SoftTimeOutAddOn):```
+
+You will also need to import the SoftTimeOutAddOn module like so:
+```from documentcloud.addon import SoftTimeOutAddOn```
+
+You may specify the soft timeout in seconds under the class definition and before main():
+```soft_time_limit = 60``` 
+will set the soft timeout to one minute. 
+
+The [DocumentCloud Filecoin Add-On](https://github.com/MuckRock/documentcloud-filecoin-addon/blob/main/main.py) is a good example of an Add-On
+that uses the soft timeout system to efficiently handle large sets of documents. 
+
+The [Soft Timeout Test Add-On](https://github.com/mitchelljkotler/documentcloud-test-timeout-addon/blob/main/main.py) also exists as a really basic example of how to implement an Add-On using soft timeouts. 
+
 ### config.yaml
 
 This is a YAML file which defines the data your Add-On expects to receive.
@@ -186,6 +203,11 @@ required:
   - name
   - age
 
+# If you would like your Add-On to use the soft timeout system 
+# to more efficiently run long jobs, you must add the following line:
+version: 2
+
+
 # Event options lets you configure add-ons to be run automatically on certain events
 # These can be at regularly scheduled intervals, or on every document upload
 eventOptions:
@@ -218,6 +240,7 @@ At the top level you have the following properties:
     * `title` - The label shown on the form for this field
     * `type` - This may be `string`, `number` or `boolean`
 * `required` - a list of the required properties
+* `version` - 2 if you plan on using soft timeouts, otherwise you may exclude this property.
 * `eventOptions` - options for allowing the Add-On to run on scheduled events.
   This is optional and if left out, the Add-On will not be able to be scheduled.
   This option is useful for Add-Ons such as scrapers that you would like to run
@@ -242,7 +265,9 @@ python, installs dependencies and runs the `main.py` to start the Add-On. It
 accepts two inputs:
 * `timeout` - Number of minutes to time out.  The default is `5`.  You may
   increase this if your add-on will run for longer than that. Please note that the 
-  longest timeout Github Actions supports is 360 minutes (six hours). 
+  longest timeout Github Actions supports is 360 minutes (six hours). This is the 
+  hard timeout. If you are performing the same task on large sets of documents, 
+  please consider implementing your Add-On using soft timeouts. 
 * `python-version` - The version of python you would like to use.  Defaults to `3.10`.
 
 To set an input such as timeout:
