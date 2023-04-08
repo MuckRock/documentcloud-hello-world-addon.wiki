@@ -71,6 +71,16 @@ from the command line during development, these methods will be no-ops.
   email.  The content is plain text and does not currently support Markdown or
   HTML.
 
+For scheduled Add-Ons, there are two additional methods that provide some useful features. 
+* `store_event_data(self, scratch)` - Allows you store some data between scheduled 
+  Add-On runs. Scratch is a JSON file, where you can designate items you would like to store
+  between runs. The Scraper Add-On, for example, keeps track of which documents on a site 
+  have already been seen between runs so that documents are uploaded twice.
+  The Klaxon Site Monitor Add-On keeps track of an archive.org timestamp between Add-On runs. 
+* `load_event_data(self)` - Loads stored event data at the beginning of a new scheduled run. 
+  The event data is stored as a JSON file. 
+
+
 The script also accepts command line options to allow for easier testing for
 development purposes. It requires your DocumentCloud username and password if
 the add-on requires authentication, which is used to fetch a refresh and access
