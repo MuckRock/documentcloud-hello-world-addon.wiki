@@ -119,7 +119,7 @@ You will also need to import the SoftTimeOutAddOn module like so:
 
 You may specify the soft timeout in seconds under the class definition and before main():
 ```soft_time_limit = 60``` 
-will set the soft timeout to one minute. 
+will set the soft timeout to one minute. The default soft timeout is five minutes. If you convert your Add-On to use SoftTimeOuts, please change the hard time out in the workflow to a time longer than five minutes in the run-addon.yml workflow file mentioned later in this guide. 
 
 The [DocumentCloud Filecoin Add-On](https://github.com/MuckRock/documentcloud-filecoin-addon/blob/main/main.py) is a good example of an Add-On
 that uses the soft timeout system to efficiently handle large sets of documents. 
