@@ -283,6 +283,8 @@ accepts a few inputs:
    You can then provide up to two secrets to the [workflow file](https://github.com/MuckRock/Internet-Archive-Export-Add-On/blob/7dcdf5c6195840e2b9b1ac7170755d667d7c16d6/.github/workflows/run-addon.yml#L8) to be accessible 
    to your Add-On as `token` and `key`. You will then be able to access `token` and `key`
    from `main.py` as [environment variables](https://github.com/MuckRock/Internet-Archive-Export-Add-On/blob/7dcdf5c6195840e2b9b1ac7170755d667d7c16d6/main.py#L32).
+* `apt-packages` - If you need to use software that isn't a Python library, you can specify the packages here. 
+   An example of this is MuckRock's [Email Archiver](https://github.com/duckduckgrayduck/email-archiver-addon/blob/main/.github/workflows/run-addon.yml) Add-On which uses some .NET packages. 
 
 
 To set an input such as timeout:
