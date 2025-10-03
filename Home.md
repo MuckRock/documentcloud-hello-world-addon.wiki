@@ -272,13 +272,18 @@ This is the GitHub Actions configuration file for running the add-on.  It
 references a reusable workflow from the
 `MuckRock/documentcloud-addon-workflows` repository.  This workflow sets up
 python, installs dependencies and runs the `main.py` to start the Add-On. It
-accepts two inputs:
+accepts a few inputs:
 * `timeout` - Number of minutes to time out.  The default is `5`.  You may
   increase this if your add-on will run for longer than that. Please note that the 
   longest timeout Github Actions supports is 360 minutes (six hours). This is the 
   hard timeout. If you are performing the same task on large sets of documents, 
   please consider implementing your Add-On using soft timeouts. 
 * `python-version` - The version of python you would like to use.  Defaults to `3.10`.
+* `secrets` - To setup a repository secret on GitHub, follow [these instructions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#creating-secrets-for-a-repository).
+   You can then provide up to two secrets to the [workflow file](https://github.com/MuckRock/Internet-Archive-Export-Add-On/blob/7dcdf5c6195840e2b9b1ac7170755d667d7c16d6/.github/workflows/run-addon.yml#L8) to be accessible 
+   to your Add-On as `token` and `key`. You will then be able to access `token` and `key`
+   from `main.py` as [environment variables](https://github.com/MuckRock/Internet-Archive-Export-Add-On/blob/7dcdf5c6195840e2b9b1ac7170755d667d7c16d6/main.py#L32).
+
 
 To set an input such as timeout:
 ```yaml
@@ -287,6 +292,18 @@ jobs:
     uses: MuckRock/documentcloud-addon-workflows/.github/workflows/update-config.yml@v1
     with:
       timeout: 30
+```
+
+To set secrets:
+```yaml
+jobs:
+  Run-Add-On:
+    uses: MuckRock/documentcloud-addon-workflows/.github/workflows/run-addon.yml@v1
+    with:
+      timeout: 60
+    secrets: 
+     token: ${{ secrets.SECRET_1 }}
+     key: ${{ secrets.SECRET_2}}
 ```
 
 It is recommended you use the reusable workflow in order to receive future
